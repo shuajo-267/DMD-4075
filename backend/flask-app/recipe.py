@@ -1,9 +1,20 @@
-from flask import Flask, Blueprint, request
+import os
+from flask import Flask, Blueprint, request, flash, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import relationship
 from sqlalchemy import ForeignKey
 from flask_restful import Resource, Api, reqparse, fields, marshal_with, abort
 from extensions import db
+from werkzeug.utils import secure_filename 
+from app import app
+
+ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif'}
+UPLOAD_FOLDER = 'C:/Users/cdrSp/OneDrive/Desktop/DMD-4075/DMD-4075/backend/flask-app/uploads'
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    return '.' in filename and \
+        filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 class RecipeModel(db.Model):
     """Models the custom recipe features"""
@@ -29,8 +40,10 @@ class RecipeModel(db.Model):
 class RecipeImage(db.Model):
     """Models the image feature of recipe posts"""
     id = db.Column(db.Integer, primary_key = True)
-    recipe_id = db.Column(db.Integer, nullable = False)
-    image_path = db.Column(db.String(100), nullable = False)
+    recipe_id = db.Column(db.Integer, db.ForeignKey('recipe_model.id'), nullable = False)
+    image_path = db.Column(db.String(100), nullable = False, unique = True)
+    name = db.Column(db.Text, nullable=False)
+    mimetype = db.Column(db.Text, nullable=False)
 
 
 recipe_args = reqparse.RequestParser()
@@ -81,15 +94,24 @@ class Recipes(Resource):
         db.session.commit()
         return recipe, 201
 
-    @marshal_with(imageFields)
-    def post_imgs(self):
-        data = request.get_json()
-        if not data:
-            return
-        images = RecipeImage(data)
-        db.session.add(images)
+    @app.route("/upload", methods=["POST"])
+    def upload_img():
+        pics = request.files.getlist("pics")
+        if not pics:
+            return "Image(s) not uploaded to recipe"
+        for pic in pics:
+            filename = secure_filename(pic.filename)
+            if pic.filename == '':
+                print('No selected file')
+                return redirect(request.url)
+            if pic and allowed_file(pic.filename):
+                filename = secure_filename(pic.filename)
+                pic.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+            mimetype = pic.mimetype
+            img = RecipeImage(image_path=f"uploads/{filename}", mimetype=mimetype, name=filename, recipe_id=recipe.id)
+            db.session.add(img)
         db.session.commit()
-        return images, 201
+        return "Image(s) uploaded", 201
 
 
 class Recipe(Resource):
