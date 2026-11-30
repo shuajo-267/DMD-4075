@@ -34,7 +34,7 @@ function FileUpload({ setFiles }: Props) {
         Image/Video Upload
       </label>
       <form name="file-upload">
-        <input type="file" id="file-up-input" onChange={handleFiles} multiple />
+        <input type="file" id="file-up-input" onChange={handleFiles} name="pics"/>
       </form>
     </div>
   );

@@ -1,0 +1,5 @@
+# SQLite databases
+backend/flask-app/instance/*.db
+
+# Uploaded images
+backend/flask-app/uploads/
