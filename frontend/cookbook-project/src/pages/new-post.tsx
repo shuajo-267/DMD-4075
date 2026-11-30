@@ -83,11 +83,10 @@ function NewPost() {
 
   //====================| POST RECIPE |====================
   const postRecipe = () => {
-
     fetch("http://127.0.0.1:5000/api/recipes", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
         recipe_name: recipeName,
@@ -105,7 +104,7 @@ function NewPost() {
       .then((json) => console.log(json))
       .catch((err) => console.error(err));
 
-      navigate("/profile");
+    navigate("/profile");
   };
 
   const postImages = () => {
@@ -114,17 +113,17 @@ function NewPost() {
       formData.append("files", files[i]);
 
       fetch("http://127.0.0.1:5000/api/recipes", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: formData
-    })
-      .then((response) => response.json())
-      .then((json) => console.log(json))
-      .catch((err) => console.error(err));
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+        .then((response) => response.json())
+        .then((json) => console.log(json))
+        .catch((err) => console.error(err));
     }
-  }
+  };
   //^^^^^^^^^^^^^^^^^^^^| POST RECIPE |^^^^^^^^^^^^^^^^^^^^
   return (
     <div>
@@ -175,10 +174,12 @@ function NewPost() {
           <section className="form-section">
             <DescriptionField setDescription={setDescription} />
           </section>
-          <div id="submit-container" onClick={() => {
-            postRecipe(),
-            postImages()
-          }}>
+          <div
+            id="submit-container"
+            onClick={() => {
+              (postRecipe(), postImages());
+            }}
+          >
             <p id="submit-btn">Submit</p>
           </div>
         </div>
