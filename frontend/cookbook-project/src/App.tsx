@@ -11,6 +11,7 @@ import ViewRecipe from "./pages/view-recipe";
 import ProfilePage from "./pages/profile";
 import ViewCategory from "./pages/view-category";
 import NewPost from "./pages/new-post";
+import ViewRecipeTwo from "./pages/view-recipe-2";
 //^^^^^^^^^^^^^^^^^^^^| PAGES |^^^^^^^^^^^^^^^^^^^^//
 
 //vvvvvvvvvvvvvvvvvvvv| COMPONENTS |vvvvvvvvvvvvvvvvvvvv//
@@ -43,6 +44,7 @@ function AppLayout() {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/friends" element={<FriendsPage />} />
           <Route path="/view-recipe" element={<ViewRecipe />} />
+          <Route path="/view-recipe-2" element={<ViewRecipeTwo />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/view-category" element={<ViewCategory />} />
           <Route path="/new-post" element={<NewPost />} />

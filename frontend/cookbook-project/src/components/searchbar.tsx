@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { FC, InputHTMLAttributes } from "react";
+import type { FC, InputHTMLAttributes, KeyboardEvent } from "react";
 
 interface SearchProps extends InputHTMLAttributes<HTMLInputElement> {
   id: string;
@@ -28,6 +28,16 @@ const SearchBar: FC<SearchProps> = ({ id }) => {
     }
   }
 
+  async function handleEnterSearch(event: KeyboardEvent) {
+    try {
+      if (event.key === "Enter") {
+        navigate("/search", { state: input });
+      }
+    } catch (error) {
+      console.error("ERROR:", error);
+    }
+  }
+
   return (
     <div id="search-bar-row" style={styles}>
       <img
@@ -42,6 +52,7 @@ const SearchBar: FC<SearchProps> = ({ id }) => {
         placeholder="Search..."
         value={input}
         onChange={(e) => setInput(e.target.value)}
+        onKeyDown={handleEnterSearch}
         id={id}
       ></input>
     </div>

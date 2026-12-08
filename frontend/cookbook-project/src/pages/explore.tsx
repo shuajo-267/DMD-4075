@@ -55,7 +55,7 @@ function ExplorePage() {
         console.log("User Posts:", posts);
         setUserPosts(posts);
       } catch (err) {
-        console.error(err);
+        console.error("ERROR:", err);
       }
     };
 

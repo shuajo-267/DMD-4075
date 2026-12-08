@@ -14,7 +14,7 @@ function Navbar() {
             <Link to="/friends">FRIENDS</Link>
           </li>
           <li>
-            <Link to="/about">ABOUT US</Link>
+            <Link to="/about">ABOUT</Link>
           </li>
         </ul>
         <SearchBar id="search-bar"/>
