@@ -47,6 +47,8 @@ function NewPost() {
   const [passedTags, setPassedTags] = useState<DietTag[]>([]);
   const [files, setFiles] = useState<File[]>([]);
   const [description, setDescription] = useState("");
+  const [savedJSON, setSavedJSON] = useState();
+  const [recipeId, setRecipeId] = useState<Number>();
 
   // TESTING
   useEffect(() => {
@@ -101,28 +103,41 @@ function NewPost() {
       }),
     })
       .then((response) => response.json())
-      .then((json) => console.log(json))
-      .catch((err) => console.error(err));
+      .then((res) => {
+        (setRecipeId(res.id),
+          console.log("JSON:", res),
+          console.log("RECIPE ID:", res.id),
+          postImages(res.id)
+        );
+      })
+      .catch((err) => console.error("ERROR:", err));
 
     navigate("/profile");
   };
 
-  const postImages = () => {
-    for (let i = 0; i < files.length; i++) {
-      const formData = new FormData();
-      formData.append("files", files[i]);
+  useEffect(() => {
+    console.log("RECIPE ID:", recipeId);
+  }, [recipeId]);
 
-      fetch("http://127.0.0.1:5000/api/recipes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
-        .then((response) => response.json())
-        .then((json) => console.log(json))
-        .catch((err) => console.error(err));
+  const postImages = (id: number) => {
+    const formData = new FormData();
+
+    for (let i = 0; i < files.length; i++) {
+      formData.append("pics", files[i]);
     }
+
+    formData.append("recipe_id", String(id));
+
+    console.log("Files:", files);
+    console.log("FormData:", [...formData.entries()]);
+
+    fetch("http://127.0.0.1:5000/api/upload", {
+      method: "POST",
+      body: formData,
+    })
+      .then((response) => response.json())
+      .then((json) => console.log("IMAGE POST:", json))
+      .catch((err) => console.error(err));
   };
   //^^^^^^^^^^^^^^^^^^^^| POST RECIPE |^^^^^^^^^^^^^^^^^^^^
   return (
@@ -177,7 +192,7 @@ function NewPost() {
           <div
             id="submit-container"
             onClick={() => {
-              (postRecipe(), postImages());
+              (postRecipe());
             }}
           >
             <p id="submit-btn">Submit</p>
