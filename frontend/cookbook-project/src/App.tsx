@@ -1,5 +1,5 @@
 import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, BrowserRouter } from "react-router-dom";
 
 //vvvvvvvvvvvvvvvvvvvv| PAGES |vvvvvvvvvvvvvvvvvvvv//
 import HomePage from "./pages/home";
@@ -38,7 +38,7 @@ import "./pages/styles/explore.css"
 
 function AppLayout() {
   return (
-    <>
+    <BrowserRouter basename="/DMD-4075">
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -54,16 +54,12 @@ function AppLayout() {
           <Route path="/view-post" element={<ViewPost />} />
         </Routes>
       </main>
-    </>
+    </BrowserRouter>
   );
 }
 
 function App() {
-  return (
-    <Router>
-      <AppLayout />
-    </Router>
-  );
+  return <AppLayout />;
 }
 
 export default App;
