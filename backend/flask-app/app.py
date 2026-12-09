@@ -1,5 +1,5 @@
 import os
-from flask import Flask, redirect, request
+from flask import Flask, redirect, request, send_from_directory
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 from flask_restful import Resource, Api, reqparse, fields, marshal_with, marshal, abort
@@ -11,7 +11,7 @@ app = Flask(__name__)
 CORS(app, resources = {
     r"/api/recipes": {"origins": "http://localhost:5173"},
     r"/api/recipes/[0-9]+": {"origins": "http://localhost:5173"},
-    r"/api/upload": {"origins": "http://localhost:5173"},
+    r"/api/upload": {"origins": "http://localhost:5173"}
 })
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 api = Api(app)
@@ -79,7 +79,7 @@ class User(Resource):
 
 ### IMAGE POSTING API
 ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif', 'avif'}
-UPLOAD_FOLDER = 'C:/Users/cdrSp/OneDrive/Desktop/DMD-4075/DMD-4075/backend/flask-app/uploads'
+UPLOAD_FOLDER = 'C:/Users/cdrSp/OneDrive/Desktop/DMD-4075/backend/flask-app/uploads'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 imageFields = {
@@ -123,6 +123,14 @@ def upload_img():
         return {"ERROR": "No valid images uploaded"}, 400
     db.session.commit()
     return marshal(image_list, imageFields), 201
+
+@app.route('/api/uploads/<path:filename>')
+def download_file(filename):
+    # 'uploads' is the directory name relative to the app root
+    try:
+        return send_from_directory('uploads', filename, as_attachment=True)
+    except FileNotFoundError:
+        abort(404)
 
 api.add_resource(Users, "/api/users")
 api.add_resource(User, "/api/users/<int:id>")
