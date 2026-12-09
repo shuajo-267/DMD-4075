@@ -29,22 +29,7 @@ function IngredientList({ passedIngr, setPassedIngr }: Props) {
 
   const handleIngrInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const ingrVal = event.target.value;
-    if (
-      ingrVal.includes("0") ||
-      ingrVal.includes("1") ||
-      ingrVal.includes("2") ||
-      ingrVal.includes("3") ||
-      ingrVal.includes("4") ||
-      ingrVal.includes("5") ||
-      ingrVal.includes("6") ||
-      ingrVal.includes("7") ||
-      ingrVal.includes("8") ||
-      ingrVal.includes("9")
-    ) {
-      alert("Please enter a word");
-    } else {
-      setIngrInput(ingrVal);
-    }
+    setIngrInput(ingrVal);
   };
 
   const handleQuantity = (event: ChangeEvent<HTMLInputElement>) => {

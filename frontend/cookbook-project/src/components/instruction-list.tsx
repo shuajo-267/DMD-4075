@@ -18,22 +18,7 @@ function InstructionList({ passedInstr, setPassedInstr }: Props) {
     // ============| INSTRUCTIONS |============
       const handleInstrInputChange = (event: ChangeEvent<HTMLInputElement>) => {
         const instrVal = event.target.value;
-        if (
-          instrVal.includes("0") ||
-          instrVal.includes("1") ||
-          instrVal.includes("2") ||
-          instrVal.includes("3") ||
-          instrVal.includes("4") ||
-          instrVal.includes("5") ||
-          instrVal.includes("6") ||
-          instrVal.includes("7") ||
-          instrVal.includes("8") ||
-          instrVal.includes("9")
-        ) {
-          alert("Please enter a word");
-        } else {
-          setInstrInput(instrVal);
-        }
+        setInstrInput(instrVal);
       };
     
       const addInstruction = () => {

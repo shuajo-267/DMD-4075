@@ -6,7 +6,7 @@ interface Props {
 }
 
 function FileUpload({ setFiles }: Props) {
-  //const [uploadedFiles, setUploadedFiles] = useState<Array<FileList>>([]);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   //const [mappedFiles, setMappedFiles] = useState<FileList[]>([])
 
   const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
@@ -21,12 +21,17 @@ function FileUpload({ setFiles }: Props) {
       }
 
       setFiles(fileArray);
+      setUploadedFiles(fileArray);
       //ISSUE: ONLY ONE FILE IS BEING DISPLAYED IN NEW-POST.TSX
 
       //setUploadedFiles([...uploadedFiles, newFile]);
       //setMappedFiles(Array.from(uploadedFiles));
     }
   };
+
+  useEffect(() => {
+    console.log("SELECTED FILES:", uploadedFiles);
+  }, [uploadedFiles])
 
   return (
     <div>

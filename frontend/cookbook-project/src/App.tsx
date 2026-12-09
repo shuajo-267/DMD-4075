@@ -12,6 +12,7 @@ import ProfilePage from "./pages/profile";
 import ViewCategory from "./pages/view-category";
 import NewPost from "./pages/new-post";
 import ViewRecipeTwo from "./pages/view-recipe-2";
+import ViewPost from "./pages/view-post";
 //^^^^^^^^^^^^^^^^^^^^| PAGES |^^^^^^^^^^^^^^^^^^^^//
 
 //vvvvvvvvvvvvvvvvvvvv| COMPONENTS |vvvvvvvvvvvvvvvvvvvv//
@@ -24,6 +25,7 @@ import "./components/styles/navbar.css";
 import "./components/styles/mealcard.css";
 import "./components/styles/category.css";
 import "./components/styles/footer.css";
+import "./components/styles/post-modal.css";
 
 import "./pages/styles/search.css";
 import "./pages/styles/view-meal.css";
@@ -31,6 +33,7 @@ import "./pages/styles/profile.css";
 import "./pages/styles/home.css";
 import "./pages/styles/view-categories.css"
 import "./pages/styles/new-post.css"
+import "./pages/styles/explore.css"
 //^^^^^^^^^^^^^^^^^^^^| STYLES |^^^^^^^^^^^^^^^^^^^^//
 
 function AppLayout() {
@@ -48,6 +51,7 @@ function AppLayout() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/view-category" element={<ViewCategory />} />
           <Route path="/new-post" element={<NewPost />} />
+          <Route path="/view-post" element={<ViewPost />} />
         </Routes>
       </main>
     </>

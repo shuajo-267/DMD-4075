@@ -6,6 +6,7 @@ function Navbar() {
     <div id="navWrapper">
       <nav>
         <h1 id="site-title"><Link to="/">CookBook</Link></h1>
+        <img src="../icons/cookbook_logo.svg" alt="cookbook logo" width={50}/>
         <ul id="page-list">
           <li>
             <Link to="/explore">EXPLORE</Link>

@@ -66,11 +66,11 @@ function ExplorePage() {
     <div>
       <header>
         <Navbar />
-        <h1>This is the explore page</h1>
+        <h1 className="explore-header">Explore the latest from CookBook</h1>
       </header>
       <main>
         <section>
-          <h2>Recently added</h2>
+          <h2 className="explore-header">Recently added</h2>
           <div id="added-posts">
             {userPosts.map((post: UserPost) => {
               return (
